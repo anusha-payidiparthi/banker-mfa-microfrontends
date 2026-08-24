@@ -1,0 +1,31 @@
+{
+  "name": "banker-mfa-microfrontends",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Banker MFA microfrontend application with REST and GraphQL APIs",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev:rest": "npm run dev -w @banker/rest-api",
+    "dev:graphql": "npm run dev -w @banker/graphql-api",
+    "dev:shell": "npm run dev -w @banker/shell",
+    "dev:login": "npm run dev -w @banker/mfe-login",
+    "dev:card": "npm run dev -w @banker/mfe-card",
+    "dev:otp": "npm run dev -w @banker/mfe-otp",
+    "dev:id": "npm run dev -w @banker/mfe-id-verify",
+    "dev:dashboard": "npm run dev -w @banker/mfe-dashboard",
+    "dev:apis": "concurrently -n rest,gql -c blue,magenta \"npm run dev:rest\" \"npm run dev:graphql\"",
+    "dev:mfes": "concurrently -n shell,login,card,otp,id,dash -c green,cyan,yellow,red,white,gray \"npm run dev:shell\" \"npm run dev:login\" \"npm run dev:card\" \"npm run dev:otp\" \"npm run dev:id\" \"npm run dev:dashboard\"",
+    "dev": "concurrently -n rest,gql,shell,login,card,otp,id,dash -c blue,magenta,green,cyan,yellow,red,white,gray \"npm run dev:rest\" \"npm run dev:graphql\" \"npm run dev:shell\" \"npm run dev:login\" \"npm run dev:card\" \"npm run dev:otp\" \"npm run dev:id\" \"npm run dev:dashboard\"",
+    "build": "npm run build -w @banker/shared && npm run build -ws --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
